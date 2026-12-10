@@ -1,12 +1,16 @@
+def gcd(*args: int):
+    def gcd_(a: int, b: int):
+        if b == 0:
+            return a
+        return gcd_(b, a % b)
+
+    g = 0
+    for a in args:
+        g = gcd_(g, a)
+
+    return g
+
+
 A, B = map(int, input().split())
 
-while A > 0 and B > 0:
-    if A > B:
-        A = A % B
-    else:
-        B = B % A
-
-if A == 0:
-    print(B)
-else:
-    print(A)
+print(gcd(A, B))

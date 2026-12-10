@@ -1,22 +1,21 @@
+def gcd(*args: int):
+    def gcd_(a: int, b: int):
+        if b == 0:
+            return a
+        return gcd_(b, a % b)
+
+    g = 0
+    for a in args:
+        g = gcd_(g, a)
+
+    return g
+
+
+def lcm(a: int, b: int):
+    return a * int(b / gcd(a, b))
+
+
 A, B = map(int, input().split())
 
 
-def GCD(A: int, B: int):
-
-    while A > 0 and B > 0:
-        if A > B:
-            A = A % B
-        else:
-            B = B % A
-
-    if A == 0:
-        return B
-    else:
-        return A
-
-
-def LCM(A: int, B: int):
-    return A * int(B / GCD(A, B))
-
-
-print(LCM(A, B))
+print(lcm(A, B))
