@@ -1,4 +1,3 @@
-from typing import Union
 import sys
 
 sys.setrecursionlimit(10**9)
@@ -7,7 +6,7 @@ sys.setrecursionlimit(10**9)
 # UnionFind
 class Node:
     def __init__(self) -> None:
-        self.parent: Union[None, Node] = None
+        self.parent: Node | None = None
         self.size = 1
 
     @property
