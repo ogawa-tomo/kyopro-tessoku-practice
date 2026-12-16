@@ -2,12 +2,12 @@ from typing import Callable
 
 
 # 二分探索
-def most_right_ok(min_i: int, max_i: int, ok_func: Callable[[int], bool]):
+def most_right_ok(min_i: int, max_i: int, is_ok: Callable[[int], bool]):
     ok = min_i - 1
     ng = max_i + 1
     while ng - ok > 1:
         mid = (ok + ng) // 2
-        if ok_func(mid):
+        if is_ok(mid):
             ok = mid
         else:
             ng = mid
