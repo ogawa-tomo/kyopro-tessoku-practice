@@ -5,7 +5,7 @@ class Cover:
 
 
 # 座標ごとに覆われている数のリストを返す
-def covered(covers: list[Cover], length: int):
+def get_covered_list(covers: list[Cover], length: int):
     # 出席者数の前日比
     x = [0] * (length + 1)
     for cover in covers:
@@ -34,5 +34,5 @@ for _ in range(N):
     covers.append(Cover(l, r))
 
 
-for c in covered(covers, D):
+for c in get_covered_list(covers, D):
     print(c)

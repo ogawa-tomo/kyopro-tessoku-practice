@@ -7,7 +7,7 @@ class Cover2D:
 
 
 # 座標ごとに覆われている数を返す
-def covered2D(covers: list[Cover2D], H: int, W: int):
+def get_covered_2d_list(covers: list[Cover2D], H: int, W: int):
     # (i, j)における差分
     x: list[list[int]] = []
     for _ in range(H + 1):
@@ -19,22 +19,22 @@ def covered2D(covers: list[Cover2D], H: int, W: int):
         x[cover.max_i + 1][cover.max_j + 1] += 1
 
     # 累積和を求める
-    grids: list[list[int]] = []
+    covered_2d_list: list[list[int]] = []
     for _ in range(H):
-        grids.append([0] * W)
+        covered_2d_list.append([0] * W)
     for i in range(H):
         for j in range(W):
             if j == 0:
-                grids[i][j] = x[i][j]
+                covered_2d_list[i][j] = x[i][j]
                 continue
-            grids[i][j] = grids[i][j - 1] + x[i][j]
+            covered_2d_list[i][j] = covered_2d_list[i][j - 1] + x[i][j]
     for j in range(W):
         for i in range(H):
             if i == 0:
                 continue
-            grids[i][j] = grids[i - 1][j] + grids[i][j]
+            covered_2d_list[i][j] = covered_2d_list[i - 1][j] + covered_2d_list[i][j]
 
-    return grids
+    return covered_2d_list
 
 
 H, W, N = map(int, input().split())
@@ -49,7 +49,7 @@ for _ in range(N):
     cover = Cover2D(a, b, c, d)
     covers.append(cover)
 
-grids = covered2D(covers, H, W)
+covered_2d_list = get_covered_2d_list(covers, H, W)
 
 for i in range(H):
-    print(*grids[i])
+    print(*covered_2d_list[i])

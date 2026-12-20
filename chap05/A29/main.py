@@ -2,7 +2,8 @@ a, b = map(int, input().split())
 mod = 1000000007
 
 
-# 関数化
+# 繰り返し二乗法
+# pythonの組み込み関数powで同じことができるので自前で実装する意味はあまりない
 def repeatedSquare(num: int, pow: int, mod: int):
     a = num
     b = pow
