@@ -1,12 +1,17 @@
+# 累積和
+def get_cumulative_sum_list(_list: list[int]):
+    result: list[int] = []
+    total = 0
+    for elem in _list:
+        total += elem
+        result.append(total)
+    return result
+
+
 class CumulativeSum:
     def __init__(self, _list: list[int]):
-        self._list = _list
         self.length = len(_list)
-        total = 0
-        self.cumulative_sum_list: list[int] = []
-        for elem in self._list:
-            total += elem
-            self.cumulative_sum_list.append(total)
+        self.cumulative_sum_list = get_cumulative_sum_list(_list)
 
     def sum(self, index: int):
         if index == -1:
